@@ -1,0 +1,85 @@
+﻿@model List<StudentRegFund.Models.Saving>
+
+	@{ ViewData["Title"] = "Details"; }
+
+<style>
+	.lbl {
+		width: 20%;
+	}
+
+	.inner-table {
+		width: 70%;
+	}
+
+	.len {
+		width: 60%;
+	}
+
+	.inpt {
+		width: 50%;
+	}
+
+	.blue-table td {
+		border-color: cyan;
+	}
+
+	.blue-table {
+		border-color: cyan;
+	}
+
+	.myForm {
+		background-color: white
+	}
+</style>
+	<br />
+	<div class="myForm">
+		<div class="row">
+			<div class="col-7">
+				<a href="#" class="text-secondary" style="font-size: 20px;">DashBoard/<span style="opacity: 0.5;"> Total Saving Details</span></a>
+			</div>
+			<div class="col-4 text-right">
+				
+			</div>
+		</div>
+		<hr />
+
+		<form asp-action="" method="post">
+			<table class="table table-bordered blue-table" style="width: 100%;">
+				<tr>
+					<td colspan="2">
+						<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<label>Total Balance </label>
+					</td>
+					<td colspan="2" style="width: 50%;">
+						<input type="text" class="form-control" value="@ViewBag.TotalBalance" readonly />
+					</td>
+					<td colspan="2" style="width: 30%;">
+						<a asp-action="TransferAmount" class="btn btn-info"><i class="fas fa-plus"></i>&nbsp; Transfair Savings To fees</a>
+					</td>
+					<td></td>
+				</tr>
+
+				<tr>
+					<td></td>
+					<td>
+						<div class="form-group row">
+							<div class="col-5">								
+								<a asp-action="Index" class="btn btn-success">Back to List</a>
+							</div>
+						</div>
+					</td>
+				</tr>
+			</table>
+
+		</form>
+
+	</div>
+
+	@section Scripts{
+		@{ await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+	}
+

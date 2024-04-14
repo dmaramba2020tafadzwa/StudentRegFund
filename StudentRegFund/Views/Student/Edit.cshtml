@@ -1,0 +1,78 @@
+﻿@model Student
+@{ ViewData["Title"] = "Details"; }
+<br />
+<style>
+	.small-cell {
+		width: 20%;
+	}
+
+	.form-control {
+		background-color: transparent;
+	}
+
+	.no-bg-color {
+		background-color: transparent;
+	}
+</style>
+<form method="post" action="/Student/Edit">
+	<table class="table table-bordered">
+		<thead>
+			<tr>
+				<th colspan="2">
+					<h2 class="text-info">Student Details</h2>
+				</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td class="small-cell"><label>First Name</label></td>
+				<td colspan="5">
+					<input type="hidden" asp-for="Id" />
+					<input asp-for="FirstName" class="form-control no-bg-color" />
+				</td>
+			</tr>
+			<tr>
+				<td class="small-cell"><label>Last Name</label></td>
+				<td colspan="5">
+					<input asp-for="LastName" class="form-control" />
+				</td>
+			</tr>
+			<tr>
+				<td class="small-cell"><label>Student Reg</label></td>
+				<td colspan="5">
+					<input asp-for="StudentRegNo" class="form-control" />
+				</td>
+			</tr>
+			<tr>
+				<td class="small-cell"><label>Email</label></td>
+				<td colspan="5">
+					<input asp-for="Email" class="form-control" />
+				</td>
+			</tr>
+			<tr>
+				<td class="small-cell"><label>Password</label></td>
+				<td colspan="5">
+					<input asp-for="Password"   class="form-control" />
+				</td>
+			</tr>
+			<tr>
+				<td class="small-cell"><label></label></td>
+				<td colspan="5">
+					<input asp-for="Active" disabled type="checkbox" />Active?
+				</td>
+			</tr>
+			<tr>
+				<td></td>
+				<td colspan="5">
+					<button type="submit" class="btn btn-success">Submit</button>
+					<a asp-action="Index" class="btn btn-success">Back to List</a>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</form>
+
+
+@section Scripts{
+	@{ await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,84 @@
+﻿@using StudentRegFund.ViewModel
+@model IEnumerable<LoanApplicationViewModel>
+<div>
+	@if (Model.Any())
+	{
+<table class="table table-striped border" id="myTable">
+	<thead>
+		<tr class="table-info">
+			<th>
+				Reg number
+			</th>
+			<th>
+				Financial Institution
+			</th>
+			<th>
+				NextOfKin
+			</th>
+			<th>
+				Home Address
+			</th>
+			<th>
+				Reason
+			</th>
+			<th>
+				Amount
+			</th>
+			<th>
+				Status
+			</th>
+
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var item in Model)
+		{
+<tr>
+	<td>
+		@item.RegNumber
+	</td>
+	<td>@item.FinancialInstitutions.Name</td>
+	<td>@item.NextOfKin</td>
+	<td>@item.HomeAddress</td>
+	<td>@item.Reason</td>
+	<td>@item.Amount</td>
+	<td>
+		@if (item.IsApproved == true  && item.IsRejected==false)
+		{
+          <p class="btn app-btn-primary">Approved</p>
+		}
+        else if (item.IsRejected == true && item.IsApproved==false)
+		{
+           <p class="btn btn-danger">Rejected</p>
+		}
+		else
+		{
+         <p class="btn btn-warning">Pending...</p>
+		 }
+	</td>
+	<td>
+		@if (item.IsApproved == true || item.IsRejected == true)
+		{
+
+		}
+		else
+		{
+			<a asp-action="AproveOrReject" class="btn btn-primary" asp-route-id="@item.Id">
+				<i class="bi bi-list-check"></i>Re-View
+			</a>
+		}
+	</td>
+</tr>}
+	</tbody>
+
+</table> }
+else
+{
+<div class="card bg-warning">
+	<div class="card-body">
+		<h5 class="card-title">There were no records found matching your search conditions</h5>
+	</div>
+</div>
+	}
+
+</div>

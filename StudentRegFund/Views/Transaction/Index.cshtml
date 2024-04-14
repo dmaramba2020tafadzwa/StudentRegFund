@@ -1,0 +1,217 @@
+﻿@using StudentRegFund.ViewModel
+@model IEnumerable<TransactionViewModel>
+@{ ViewData["Title"] = "Index"; }
+<style>
+	.small-cell {
+		width: 18%;
+	}
+
+	.smaller-textbox {
+		width: 50%;
+		max-width: 700px;
+	}
+</style>
+@*<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.3/css/jquery.dataTables.min.css">
+<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">*@
+<div>
+	<form method="get">
+		<table class="table table-bordered">
+			<tr>
+				<td class="small-cell"><label>Enter registration number</label></td>
+				<td class="big-cell">	<input type="text" name="search" class="form-control smaller-textbox" value="@ViewData["CurrentFilter"]" /></td>
+			</tr>
+			<tr>
+				<td class="small-cell">	<label></label></td>
+				<td class="big-cell">	<button type="submit" class="btn btn-primary">Search</button></td>
+			</tr>
+		</table>
+	</form>
+</div>
+<br />
+<div class="card">
+	<div class="card-body">
+		<h5 class="card-title">Transaction Chart</h5>
+		<canvas id="transactionChart"></canvas>
+	</div>
+</div>
+
+<br />
+<div style="text-align: right;">
+	<button id="viewDataButton" class="btn btn-primary">View Data</button>
+	<button id="exportExcelButton" class="btn btn-success">Export to Excel</button>
+	<button id="exportPdfButton" class="btn btn-danger">Export to PDF</button>
+</div>
+<br />
+
+<div class="table-container" style="display: none;">
+	@if (Model.Any())
+	{
+		<table class="table table-striped border" id="myTable">
+			<thead>
+				<tr class="table-info">
+					<th>
+						Student Reg#
+					</th>
+					<th>
+						Full Name
+					</th>
+					<th>
+						Email
+					</th>
+					<th>
+						Level
+					</th>
+					<th>
+						Amount
+					</th>
+					<th>
+						Date
+					</th>					
+				</tr>
+			</thead>
+			<tbody>
+				@foreach (var item in Model)
+				{
+					<tr>
+						<td>@item.Regnumber</td>
+						<td>@item.FullName</td>
+						<td>@item.Email</td>
+						<td>@item.Level</td>
+						<td>@item.Amount</td>
+						<td>@item.Date</td>						
+					</tr>
+				}
+			</tbody>
+		</table>
+	}
+	else
+	{
+		<h5>There were no records found matching your search conditions</h5>
+	}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+@*<script src="https://cdn.datatables.net/1.11.3/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.0.1/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.0.1/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.0.1/js/buttons.print.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.6.0/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.68/pdfmake.min.js"></script>*@
+@*<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.68/vfs_fonts.js"></script>*@
+<script>
+	var regNumbers = @Html.Raw(Json.Serialize(Model.Select(x => x.Regnumber).ToList()));
+	var amounts = @Html.Raw(Json.Serialize(Model.Select(x => x.Amount).ToList()));
+	var ctx = document.getElementById('transactionChart').getContext('2d');
+	var chart = new Chart(ctx, {
+		type: 'bar',
+		data: {
+			labels: regNumbers,
+			datasets: [{
+				label: 'Transaction Amount',
+				data: amounts,
+				backgroundColor: 'rgba(75, 192, 192, 0.7)', // Customize the bar color
+				borderColor: 'rgba(75, 192, 192, 1)', // Customize the bar border color
+				borderWidth: 1
+			}]
+		},
+		options: {
+			scales: {
+				y: {
+					beginAtZero: true
+				}
+			}
+		}
+	});
+	$(document).ready(function () {
+		var dataTable = $('#myTable').DataTable({
+			dom: '<"row"<"col-md-6"l><"col-md-6"f>>rtip',
+			buttons: [
+				{
+					extend: 'excel',
+					text: 'Excel',
+					className: 'btn btn-success',
+					exportOptions: {
+						modifier: {
+							search: 'none'
+						},
+						format: {
+							header: function (data, columnIdx) {
+								if (columnIdx === 0) {
+									return 'Student Reg#';
+								} else if (columnIdx === 1) {
+									return 'Full Name';
+								} else if (columnIdx === 2) {
+									return 'Email';
+								} else if (columnIdx === 3) {
+									return 'Level';
+								} else if (columnIdx === 4) {
+									return 'Amount';
+								} else if (columnIdx === 5) {
+									return 'Date';
+								} else {
+									return data;
+								}
+							}
+						}
+					}
+				},
+				{
+					extend: 'pdf',
+					text: 'PDF',
+					className: 'btn btn-danger',
+					exportOptions: {
+						modifier: {
+							search: 'none'
+						},
+						format: {
+							header: function (data, columnIdx) {
+								if (columnIdx === 0) {
+									return 'Student Reg#';
+								} else if (columnIdx === 1) {
+									return 'Full Name';
+								} else if (columnIdx === 2) {
+									return 'Email';
+								} else if (columnIdx === 3) {
+									return 'Level';
+								} else if (columnIdx === 4) {
+									return 'Amount';
+								} else if (columnIdx === 5) {
+									return 'Date';
+								} else {
+									return data;
+								}
+							}
+						}
+					}
+				}
+			]
+		});
+
+		// Function to export the table data to Excel format
+		$('#exportExcelButton').click(function () {
+			dataTable.button('.buttons-excel').trigger();
+		});
+
+		// Function to export the table data to PDF format
+		$('#exportPdfButton').click(function () {
+			dataTable.button('.buttons-pdf').trigger();
+		});
+	});
+
+	$(document).ready(function () {
+		$('#viewDataButton').click(function () {
+			$('.table-container').toggle();
+		});
+	});	
+	// Function to export the table data to Excel format
+	//$('#exportExcelButton').click(function () {
+	//	$('#myTable').DataTable().button('.buttons-excel').trigger();
+	//});
+	//// Function to export the table data to PDF format
+	//$('#exportPdfButton').click(function () {
+	//	$('#myTable').DataTable().button('.buttons-pdf').trigger();
+	//});
+</script>
+
+

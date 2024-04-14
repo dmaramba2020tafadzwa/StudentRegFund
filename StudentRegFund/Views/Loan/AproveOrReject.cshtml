@@ -1,0 +1,17 @@
+﻿@model LoanApplication
+
+<div>
+	<h4>Approve Or Reject Student loan</h4>
+	<form method="post" action="AproveOrReject">
+		<div>
+			<label asp-for="IsApproved">
+				<input type="radio" name="IsApproved" value="true" /> Approve
+			</label>
+			<label asp-for="IsRejected">
+				<input type="radio" name="IsApproved" value="false" /> Reject
+			</label>
+		</div>
+		<input type="hidden" asp-for="Id" />
+		<button type="submit" class="btn btn-primary">Submit</button>
+	</form>
+</div>

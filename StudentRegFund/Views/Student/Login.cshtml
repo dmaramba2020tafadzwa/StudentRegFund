@@ -1,0 +1,80 @@
+﻿@model StudentRegFund.ViewModel.LoginViewModel
+
+@{
+	ViewBag.Title = "User Login";
+	Layout = "_Layout";
+}
+<style>
+	.concontainer {
+		margin-left: auto;
+	}
+
+	form {
+		margin-left: 370px;
+	}
+
+	.user {
+		margin-left: 90px;
+	}
+
+	.login {
+		background-color: darkgray;
+	}
+
+	.user {
+		font-family: cursive;
+	}
+</style>
+<div class="login">
+	<div class="row">
+		<div class="col-md-12">
+			<form method="post" class="mt-3">
+				<div asp-validation-summary="All" class="bg-danger"></div>
+				<h5 class="user ">User login</h5>
+				<br />
+				<div class="form-group row">
+					<span><i class="fa fa-envelope fa-lg"></i></span>
+					@*<label asp-for="Email" class="col-sm-2  col-form-label "></label>*@
+					<div class="col-sm-8">
+						<input asp-for="Email" class="form-control" placeholder="enter email address " required autofocus>
+						<span asp-validation-for="Email" class="text-danger"></span>
+					</div>
+				</div>
+				<br />
+				<div class="form-group row">
+					<span><i class="fa fa-key fa-lg"></i></span>
+					@*<label asp-for="Password" class="col-sm-2 col-sm-offset-3 col-form-label "></label>*@
+					<div class="col-sm-8">
+						<input asp-for="Password" class="form-control" placeholder="enter password" required type="password">
+						<span asp-validation-for="Password" class="text-danger"></span>
+					</div>
+				</div>
+				<div class="row">
+					<div class="form-group">
+						<div class="checkbox">
+							<label asp-for="RememberMe">
+								<input asp-for="RememberMe" />
+								@Html.DisplayNameFor(m => m.RememberMe)
+							</label>
+						</div>
+					</div>
+				</div>
+				<div>
+					<button type="submit" class="btn btn-primary">Login</button> have no account?
+					<a asp-action="RegisterStudentAndSaveData" class="btn text-success">sign up</a>
+				</div>
+				
+
+			</form>
+
+			<h2 class="text-danger">@ViewBag.successMessage</h2>
+		</div>
+
+	</div>
+</div>
+@section Scripts{
+	@{ await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
+
+

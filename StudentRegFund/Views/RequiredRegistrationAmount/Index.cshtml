@@ -1,0 +1,53 @@
+﻿@model IEnumerable<RequiredRegirationAmount>
+
+@{ 
+	ViewData["Title"] = "Registration Amount";
+}
+<div>
+	@if (Model.Any())
+	{
+<table class="table table-striped border" id="myTable">
+	<thead>
+		<tr class="table-info">
+			
+			<th>
+				Amount
+			</th>			
+			@*<th>
+				Action
+			</th>*@
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var item in Model)
+		{
+<tr>
+	<td>@item.RequiredRegAmount</td>
+	<td>
+		<div class="btn-group">
+			@if (User.Identity.IsAuthenticated && User.Identity.Name == "admin@gmail.com")
+			{ 
+				<a asp-action="UpdateRegAmount" class="btn btn-primary" asp-route-id="@item.Id">
+					<i class="far fa-edit"></i>
+				</a>
+			}
+             else
+                    {
+
+                    }
+		</div>
+	</td>
+</tr>
+}
+	</tbody>
+
+</table> }
+else
+{
+<div class="card bg-warning">
+	<div class="card-body">
+		<h5 class="card-title">There were no records found matching your search conditions</h5>
+	</div>
+</div>}
+
+</div>

@@ -1,0 +1,90 @@
+﻿@using StudentRegFund.ViewModel
+@model IEnumerable<LoanApplicationViewModel>
+	<style>
+		.contribution{
+			background-color: white;
+		}
+	</style>
+	<div class="contribution">
+		<div class="row">
+			<div class="col-7">
+				<a href="#" class="text-secondary" style="font-size: 20px;">DashBoard/<span style="opacity: 0.5;">Loan List</span></a>
+			</div>
+			<div class="col-5 d-flex justify-content-end">
+				<div class="form-group">
+					<a asp-action="Create" class="btn btn-info"><i class="fas fa-plus"></i>&nbsp; Appy Loan</a>
+				</div>
+			</div>
+		</div>
+		<hr />
+		<br />
+		<div>
+			@if (Model.Any())
+			{
+
+	<table class="table table-striped border" id="myTable">
+		<thead>
+			<tr class="table-info">
+				<th>
+					Reg number
+				</th>
+				<th>
+					Financial Institution
+				</th>
+				<th>
+					NextOfKin
+				</th>
+				<th>
+					Home Address
+				</th>
+				<th>
+					Reason
+				</th>
+				<th>
+					Amount
+				</th>
+				<th>
+					Status
+				</th>
+
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var item in Model)
+			{
+	<tr>
+		<td>
+			@item.RegNumber
+		</td>
+		<td>@item.FinancialInstitutions.Name</td>
+		<td>@item.NextOfKin</td>
+		<td>@item.HomeAddress</td>
+		<td>@item.Reason</td>
+		<td>@item.Amount</td>
+		<td>
+			@if (item.IsApproved == true && item.IsRejected == false)
+			{
+	<p class="btn app-btn-primary">Approved</p> }
+else if (item.IsApproved == false && item.IsRejected == true)
+{
+	<p class="btn btn-danger">Rejected</p> }
+else
+{
+	<p class="btn btn-warning">Pending...</p>}
+		</td>
+	</tr>
+}
+		</tbody>
+
+	</table> }
+else
+{
+	<div class="card bg-warning">
+		<div class="card-body">
+			<h5 class="card-title">There were no records found matching your search conditions</h5>
+		</div>
+	</div>}
+
+		</div>
+	</div>
+	

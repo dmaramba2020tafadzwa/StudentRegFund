@@ -1,0 +1,69 @@
+﻿@model IEnumerable<Alert>
+@{ ViewData["Title"] = "Index"; }
+
+<div class="row">
+	<div class="col-7">
+		<!-- Empty column to push the button to the left side -->
+	</div>
+	<div class="col-5 d-flex justify-content-end">
+		<div class="form-group">
+			<a asp-action="Create" class="btn btn-info"><i class="fas fa-plus"></i>&nbsp; Add Notifications</a>
+		</div>
+	</div>
+</div>
+<br />	
+<div>
+	@if (Model.Any())
+	{
+<table class="table table-striped border" id="myTable">
+	<thead>
+		<tr>
+			<th>
+				Nofication
+			</th>
+			<th>
+				Date Created
+			</th>
+			<th>
+				IsActive
+			</th>
+			@*<th class="text-center" style="text-align: center">Action</th>*@
+		</tr>				
+	</thead>
+	<tbody>
+		@foreach (var item in Model)
+		{
+		<tr>
+			<td>@item.Massage</td>
+			<td>@item.DateTime</td>
+			<td>
+				@if (item.Active == true)
+				{
+		<p class="btn text-primary"><i class="fas fa-check fa-lg"></i></p> }
+							else
+							{
+		<p class="btn text-danger"><i class="fas fa-times fa-lg"></i></p>}
+			</td>
+			<td>
+				<div class="btn-group">
+					@if (User.Identity.IsAuthenticated && User.Identity.Name == "admin@gmail.com")
+					{
+				         <a asp-action="Edit" class="btn btn-primary" asp-route-id="@item.Id"><i class="far fa-edit"></i></a>										
+				         <a asp-action="Delete" class="btn btn-danger" asp-route-id="@item.Id" onclick="return confirm('Are you sure to delete the data ?')"><i class="fas fa-trash-alt"></i></a>
+					   }
+				</div>
+			</td>
+		</tr>}
+	</tbody>
+
+</table> }
+else
+{
+<div class="card bg-warning">
+	<div class="card-body">
+		<h5 class="card-title">There were no records found matching your search conditions</h5>
+	</div>
+</div>
+}
+
+</div>

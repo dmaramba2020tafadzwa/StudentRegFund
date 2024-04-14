@@ -1,0 +1,26 @@
+﻿@model IEnumerable<Duedate>
+<div>	
+<table class="table table-striped border" id="myTable">
+	<thead>
+		<tr class="table-info">
+			<th>
+			 Due date
+			</th>						
+		<th class="text-center" style="text-align: center">Action</th>
+			
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var item in Model)
+		{
+<tr>
+	<td>@item.SetDueDate</td>
+	<td>
+		<a asp-action="Edit" class="btn btn-primary" asp-route-id="@item.Id">
+			<i class="far fa-edit"></i></a>
+	</td>
+  </tr>
+		}
+</tbody>
+</table>
+</div>

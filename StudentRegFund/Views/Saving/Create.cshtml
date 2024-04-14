@@ -1,0 +1,102 @@
+﻿@model StudentRegFund.Models.Saving
+	<style>
+		.lbl {
+			width: 20%;
+		}
+
+		.inner-table {
+			width: 70%;
+		}
+
+		.len {
+			width: 60%;
+		}
+
+		.inpt {
+			width: 50%;
+		}
+
+		.blue-table td {
+			border-color: cyan;
+		}
+
+		.blue-table {
+			border-color: cyan;
+		}
+
+		.myForm {
+			background-color: white
+		}
+	</style>
+	<div class="myForm">
+		<div class="row">
+			<div class="col-7">
+				<a href="#" class="text-secondary" style="font-size: 20px;">DashBoard/<span style="opacity: 0.5;">Add New Savings</span></a>
+			</div>
+			<div class="col-5 d-flex justify-content-end">
+				<div class="form-group">
+
+				</div>
+			</div>
+		</div>
+		<hr />
+		<form asp-action="Create" method="post">
+			<h3>@ViewBag.message</h3>
+			<table class="table table-bordered blue-table" style="width: 100%;">
+				<tr>
+					<td colspan="2">
+						<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<label>Amount USD </label>
+					</td>
+					<td colspan="2" style="width: 50%;">
+						<input asp-for="FundAmoutInUSD" class="form-control" />
+					</td>
+					<td colspan="2" style="width: 25%;">
+						<span asp-validation-for="FundAmoutInUSD" class="text-danger"></span>
+					</td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>
+						<label>Amount RTGS </label>
+					</td>
+					<td colspan="2" style="width: 50%;">
+						<input asp-for="FundAmountInRTG" class="form-control" />
+					</td>
+					<td colspan="2" style="width: 25%;">
+						<span asp-validation-for="FundAmountInRTG" class="text-danger"></span>
+					</td>
+					<td></td>
+				</tr>
+				<tr>
+					<td></td>
+					<td>
+						<div class="form-group row">
+							<div class="col-5">
+								<input type="submit" class="btn btn-info" value="Save" />
+								<a asp-action="Index" class="btn btn-success">Back to List</a>
+							</div>
+						</div>
+					</td>
+				</tr>
+			</table>
+		</form>
+	</div>
+
+	
+
+
+
+
+
+
+
+@section Scripts{
+	@{ await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
+

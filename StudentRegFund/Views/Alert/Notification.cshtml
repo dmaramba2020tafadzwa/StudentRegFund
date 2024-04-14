@@ -1,0 +1,55 @@
+﻿@model IEnumerable<Alert>
+	<style>
+		.bgr{
+			background-color: white
+		}
+	</style>
+	<div class="bgr">
+		<div class="row">
+			<div class="col">
+				<div class="row">
+					<div class="col-7">
+						<a href="#" class="text-secondary" style="font-size: 20px;">DashBoard/<span style="opacity: 0.5;">Notifications</span></a>
+					</div>
+					<hr />
+					<br />
+				</div>
+				@if (Model.Any())
+				{
+					foreach (var notification in Model)
+					{
+						<div class="card mb-3">
+							<div class="card-body">
+								<span>
+									<svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+										<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17h6l3 3v-3h2V9h-2M4 4h11v8H9l-3 3v-3H4V4Z" />
+									</svg>
+									<p>
+										<span style="font-style: italic; font-family: secondary;">@notification.Massage</span>
+										@{
+											if (notification.DateCreated.Date == DateTime.Today)
+											{
+												<span style="margin-left: 20px;">Today @notification.DateCreated.ToString("h:mm tt")</span>
+											}
+											else
+											{
+												<span style="margin-left: 20px;">@notification.DateCreated.ToString("d MMMM yyyy h:mm tt")</span>
+											}
+										}
+									</p><!-- Notification message -->
+								</span>
+							</div>
+						</div>
+					}
+				}
+				else
+				{
+					<div class="card bg-warning">
+						<div class="card-body">
+							<h5 class="card-title">There were no records found matching your search conditions</h5>
+						</div>
+					</div>
+				}
+			</div>
+		</div>
+	</div>

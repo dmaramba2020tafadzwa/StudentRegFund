@@ -1,0 +1,123 @@
+﻿@model IEnumerable<FinancialInstitution>
+@{ ViewData["Title"] = "Index"; }
+<style>
+	.bgr {
+		background-color: white;
+	}
+	#tblData tbody tr {
+		border-bottom: 2px solid cyan;
+	}
+	.table-bordered thead > tr > th {
+		border-top: 1px solid #dee2e6;
+	}
+	table.table-bordered.dataTable tbody th,
+	table.table-bordered.dataTable tbody td {
+		border-bottom: 1px solid cyan;
+	}
+	.dataTables_wrapper .dataTables_filter {
+		margin-bottom: 20px;
+	}
+	#tblData tbody td{
+		border-color: cyan;
+	}
+
+	#tblData tbody tr {
+		border-color: cyan;
+	}
+</style>
+<hr />
+<br />
+<hr />
+
+<div class="card">
+	<div class="card-body">
+		<h5 class="card-title">Financial Capabilities Graph</h5>
+		<div class="chart-container">
+			<canvas id="lineGraph"></canvas>
+		</div>
+	</div>
+</div>
+<br />
+<br />
+<div class=" bgr">
+	<div class="row">
+		<div class="col-7">
+			<!-- Empty column to push the button to the left side -->
+		</div>
+		<div class="col-5 d-flex justify-content-end">
+			<div class="form-group">
+				<a asp-action="Create" class="btn btn-info"><i class="fas fa-plus"></i>&nbsp; Add New Financial</a>
+			</div>
+		</div>
+	</div>
+	<hr />
+	<br />
+	<div>
+		@if (Model.Any())
+		{
+<table class="table table-bordered" id="tblData">
+	<thead>
+		<tr>
+			<th>
+				Name
+			</th>
+			<th>
+				Financial Capabilities
+			</th>
+			<th></th>
+		</tr>
+	</thead>
+
+</table>
+		}
+else
+{
+<h5> There were no records found matching your search conditions</h5>}
+
+	</div>
+</div>
+
+
+@*<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>*@
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+@section Scripts{
+	@{
+						<partial name="_ValidationScriptsPartial" />
+	}
+
+}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="~/lib/jquery/dist/jquery.js"></script>
+<script src="https://cdn.datatables.net/2.0.2/js/dataTables.min.js"></script>
+<script src="~/js/financialInstituation.js"></script>
+<script>
+    var activeFinancialCapabilities = @ViewBag.activeFinancialCapabilities;
+    var nonActiveFinancialCapabilities = @ViewBag.nonActiveFinancialCapabilities;
+    var totalFinancialCapabilities = @ViewBag.totalFinancialCapabilities;
+
+    // Create a line graph using Chart.js
+    var ctx = document.getElementById('lineGraph').getContext('2d');
+    var lineGraph = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['Active Financial Capabilities', 'Non-Active Financial Capabilities', 'Total Financial Capabilities'],
+            datasets: [{
+                label: 'Financial Capabilities',
+                data: [activeFinancialCapabilities, nonActiveFinancialCapabilities, totalFinancialCapabilities],
+                backgroundColor: 'rgba(0, 123, 255, 0.2)',
+                borderColor: 'rgba(0, 123, 255, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false, // Disable aspect ratio to make the chart smaller
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+

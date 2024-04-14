@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>MsuPayApp</title>
+	<link rel="stylesheet" href="~/startup/fontawesome/css/all.min.css"> <!-- https://fontawesome.com/ -->
+	<link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro&display=swap" rel="stylesheet"> <!-- https://fonts.google.com/ -->
+	<link href="~/startup/css/bootstrap.min.css" rel="stylesheet">
+	<link href="~/startup/css/templatemo-xtra-blog.css" rel="stylesheet">
+	<style>
+    body {
+        background-image: url("@Url.Content("~/lib/admin/images/msu2.jpg")");
+        background-size: cover;
+        background-repeat: no-repeat;       
+    }
+	</style>
+
+</head>
+<body>
+	<header class="tm-header" id="tm-header">
+		<div class="tm-header-wrapper">
+			<button class="navbar-toggler" type="button" aria-label="Toggle navigation">
+				<i class="fas fa-bars"></i>
+			</button>
+			<br />
+			<div class="tm-site-header">
+				<div class="mb-3 mx-auto tm-site-logo">
+					<a class="app-logo rounded-circle d-inline-block" href="#">
+						<img class="logo-icon me-2" src="~/lib/admin/images/msu.jpg" alt="logo">
+						<span class="logo-text">MsuPayApp</span>
+					</a>
+				</div>				
+			</div>
+			<nav class="tm-nav" id="tm-nav">
+				<ul>									
+					@*<li class="tm-nav-item">
+						<a href="about.html" class="tm-nav-link">
+							<i class="fas fa-users"></i>
+							About Xtra
+						</a>
+					</li>*@
+					<li class="tm-nav-item">
+						<a class="tm-nav-link" asp-area="" asp-controller="Student" asp-action="RegisterStudentAndSaveData">
+							<i class="fas fa-user-plus"></i>
+							Sign Up
+						</a>
+					</li>
+					<li class="tm-nav-item">
+						<a  class="tm-nav-link"asp-area="" asp-controller="Account" asp-action="login">
+							<i class="fas fa-sign-in-alt"></i>
+							Sign In
+						</a>
+					</li>					
+				</ul>
+			</nav>
+			<div class="tm-mb-65">			
+			</div>			
+		</div>
+	</header>
+	<div class="container-fluid">
+		<main class="tm-main">
+			<main role="main" class="pb-3">
+				<partial name="_Notification"/>
+				@RenderBody()
+			</main>
+		</main>
+	</div>
+	<script src="~/startup/js/jquery.min.js"></script>
+	<script src="~/startup/js/templatemo-script.js"></script>
+</body>
+</html>

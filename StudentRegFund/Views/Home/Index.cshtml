@@ -1,0 +1,127 @@
+﻿@{
+	ViewData["Title"] = "Home Page";
+}
+<div class="card">
+	<div class="card-body">
+		<h5 class="card-title">Student Status Chart</h5>
+		<div class="chart-container" style="max-width: 800px; height: 600px; margin: auto;">
+			<canvas id="studentChart"></canvas>
+		</div>
+	</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Get the canvas element
+    var ctx = document.getElementById('studentChart').getContext('2d');
+
+    // Check if the logged-in user has the email 'admin@gmail.com'
+    if ('@User.Identity.Name.ToLower()' === 'admin@gmail.com') {
+        // Get the data from ViewBag or pass it directly from the controller
+        var registeredCount = @ViewBag.RegisteredCount;
+        var notRegisteredCount = @ViewBag.NotRegisteredCount;
+        var totalStudents = @ViewBag.Allstudents;
+
+        // Create the chart
+        var chart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Registered', 'Not Registered', 'Total'],
+                datasets: [{
+                    label: 'Student Status',
+                    data: [registeredCount, notRegisteredCount, totalStudents],
+                    backgroundColor: [
+                        'rgba(0, 255, 0, 0.2)', // Registered color
+                        'rgba(255, 99, 132, 0.2)', // Not Registered color
+                        'rgba(54, 162, 235, 0.2)' // Total color
+                    ],
+                    borderColor: [
+                        'rgba(0, 255, 0, 1)',
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(54, 162, 235, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false, // Disable aspect ratio to adjust the chart size
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        stepSize: 1
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+    } else {
+        // Check if the logged-in user has studentStatus as true
+        var studentStatus = '@ViewBag.StudentStatus'.toLowerCase();
+        // Display the graph based on the student status
+        if (studentStatus === 'true') {
+            // Create the chart with registeredCount as 1
+            var chart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Registered'],
+                    datasets: [{
+                        label: 'Student Status',
+                        data: [1],
+                        backgroundColor: ['rgba(0, 255, 0, 0.2)'], // Registered color
+                        borderColor: ['rgba(0, 255, 0, 1)'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            stepSize: 1
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        } else {
+            // Create the chart with notRegisteredCount as 1
+            var chart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Not Registered'],
+                    datasets: [{
+                        label: 'Student Status',
+                        data: [1],
+                        backgroundColor: ['rgba(255, 99, 132, 0.2)'], // Not Registered color
+                        borderColor: ['rgba(255, 99, 132, 1)'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            stepSize: 1
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    }
+</script>

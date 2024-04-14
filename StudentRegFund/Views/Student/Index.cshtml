@@ -1,0 +1,113 @@
+﻿@using StudentRegFund.Models;
+@model IEnumerable<Student>
+@{ ViewData["Title"] = "Index"; }
+<style>
+	.contribution {
+		background-color: white;
+
+	}
+	.table-bordered thead > tr > th {
+		border-top: 1px solid #dee2e6;
+	}
+	table.table-bordered.dataTable tbody th,
+	table.table-bordered.dataTable tbody td {
+		border-bottom: 1px solid cyan;
+	}
+	.row {
+		margin-bottom: 20px;
+	}
+	.dataTables_wrapper table.dataTable thead .sorting,
+	.dataTables_wrapper table.dataTable thead .sorting_asc,
+	.dataTables_wrapper table.dataTable thead .sorting_desc,
+	.dataTables_wrapper table.dataTable thead .sorting_asc_disabled,
+	.dataTables_wrapper table.dataTable thead .sorting_desc_disabled {
+		background-color: inherit;
+		border-bottom: none;
+	}
+
+	.dataTables_wrapper .dataTables_filter {
+		margin-bottom: 20px;
+	}
+
+		.dataTables_wrapper .dataTables_filter .row {
+			margin-bottom: 0;
+		}
+
+		.dataTables_wrapper .dataTables_filter .col-md-6 {
+			padding: 0;
+		}
+
+		.dataTables_wrapper .dataTables_filter .input-group {
+			width: 100%;
+		}
+
+		.dataTables_wrapper .dataTables_filter input[type="search"] {
+			border-radius: 0 !important;
+		}
+
+		.dataTables_wrapper .dataTables_filter .btn {
+			border-radius: 0 4px 4px 0 !important;
+		}
+</style>
+<br />
+<br />
+<div class="contribution">
+	<div>
+		@if (Model.Any())
+		{
+	<div class="row">
+		<div class="col-md-6">
+			<div class="input-group mb-3">
+				<input type="text" class="form-control" placeholder="Search" aria-label="Search" aria-describedby="searchBtn">
+				<button class="btn btn-primary" type="button" id="searchBtn">Search</button>
+			</div>
+		</div>
+	</div>
+					<table class="table table-bordered" id="tblData" data-authenticated="@User.Identity.IsAuthenticated.ToString().ToLower()" data-user-email="@User.Identity.Name.ToLower()">
+						<thead>
+							<tr>
+								<th>
+									First Name
+								</th>
+								<th>
+									Last Name
+								</th>
+								<th>
+									Email
+								</th>
+								<th>
+									Level
+								</th>
+								<th>
+									Reg#
+								</th>
+								<th>
+									Reg Status
+								</th>
+								<th>
+
+								</th>
+							</tr>
+						</thead>
+
+
+					</table> }
+				else
+				{
+	<h5> There were no records found matching your search conditions</h5>}
+
+	</div>
+</div>
+
+
+@section Scripts{
+	@{
+		<partial name="_ValidationScriptsPartial" />
+	}
+
+}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="~/lib/jquery/dist/jquery.js"></script>
+<script src="https://cdn.datatables.net/2.0.2/js/dataTables.min.js"></script>
+<script src="~/js/students.js"></script>
+

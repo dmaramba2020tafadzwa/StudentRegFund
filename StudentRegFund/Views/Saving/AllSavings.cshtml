@@ -1,0 +1,157 @@
+﻿@using StudentRegFund.ViewModel
+@model IEnumerable<SavingViewModel>
+@{ ViewData["Title"] = "Index"; }
+<style>
+	.bgr {
+		background-color: white;
+	}
+
+	.table-bordered thead > tr > th {
+		border-top: 1px solid #dee2e6;
+	}
+
+	table.table-bordered.dataTable tbody th,
+	table.table-bordered.dataTable tbody td {
+		border-bottom: 1px solid cyan;
+	}
+
+	.row {
+		margin-bottom: 20px;
+	}
+
+	.dataTables_wrapper table.dataTable thead .sorting,
+	.dataTables_wrapper table.dataTable thead .sorting_asc,
+	.dataTables_wrapper table.dataTable thead .sorting_desc,
+	.dataTables_wrapper table.dataTable thead .sorting_asc_disabled,
+	.dataTables_wrapper table.dataTable thead .sorting_desc_disabled {
+		background-color: inherit;
+		border-bottom: none;
+	}
+
+	.dataTables_wrapper .dataTables_filter {
+		margin-bottom: 20px;
+	}
+
+		.dataTables_wrapper .dataTables_filter .row {
+			margin-bottom: 0;
+		}
+
+		.dataTables_wrapper .dataTables_filter .col-md-6 {
+			padding: 0;
+		}
+
+		.dataTables_wrapper .dataTables_filter .input-group {
+			width: 100%;
+		}
+
+		.dataTables_wrapper .dataTables_filter input[type="search"] {
+			border-radius: 0 !important;
+		}
+
+		.dataTables_wrapper .dataTables_filter .btn {
+			border-radius: 0 4px 4px 0 !important;
+		}
+</style>
+<br />
+<div class="bgr">
+	<div class="row">
+		<div class="col-7">
+			<a href="#" class="text-secondary" style="font-size: 20px;">DashBoard/<span style="opacity: 0.5;">Saving List</span></a>
+		</div>
+	</div>
+	<div class="card">
+		<div class="card-body">
+			<h5 class="card-title">Savings Chart</h5>
+			<canvas id="savingsChart"></canvas>
+		</div>
+	</div>
+	<br />
+	<div>
+		@if (Model != null && Model.Any())
+		{
+<table class="table table-bordered" id="tblData">
+	<thead>
+		<tr>
+			<th>
+				Student Name
+			</th>
+			<th>
+				RTGS
+			</th>
+			<th>
+				USD
+			</th>
+			<th>
+				Total Balance
+			</th>
+			<th></th>
+		</tr>
+	</thead>	
+
+</table> }
+else
+{
+<h5> There were no records found matching your search conditions</h5>}
+
+	</div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="~/lib/jquery/dist/jquery.js"></script>
+<script src="https://cdn.datatables.net/2.0.2/js/dataTables.min.js"></script>
+<script src="~/js/allSavings.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // Extract the student names, USD amounts, and RTGS amounts
+    var studentNames = [];
+    var usdAmounts = [];
+    var rtgsAmounts = [];
+    @foreach (var item in Model)
+    {
+        @:studentNames.push("@Html.Raw(item.StudentName)");
+        @:usdAmounts.push(@item.FundAmountInUSD);
+        @:rtgsAmounts.push(@item.FundAmountInRTG);
+    }
+
+    // Find the maximum value for the USD and RTGS amounts
+    var maxUSD = Math.max(...usdAmounts);
+    var maxRTGS = Math.max(...rtgsAmounts);
+    var maxAmount = Math.max(maxUSD, maxRTGS);
+
+    // Create the bar chart
+    var ctx = document.getElementById('savingsChart').getContext('2d');
+    var chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: studentNames,
+            datasets: [
+                {
+                    label: 'USD',
+                    data: usdAmounts,
+                    backgroundColor: 'green',
+                    borderWidth: 0,
+                },
+                {
+                    label: 'RTGS',
+                    data: rtgsAmounts,
+                    backgroundColor: 'orange',
+                    borderWidth: 0,
+                }
+            ]
+        },
+        options: {
+            scales: {
+                x: {
+                    grid: {
+                        display: false,
+                    },
+                },
+                y: {
+                    beginAtZero: true,
+                    suggestedMax: maxAmount + 100, // Set the maximum value for the y scale
+                }
+            }
+        }
+    });
+</script>
