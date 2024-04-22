@@ -1,0 +1,91 @@
+﻿@model StudentRegFund.ViewModel.AddEcocashpaymentViewModel
+<style>
+	.lbl {
+		width: 20%;
+	}
+	.inner-table {
+		width: 70%;
+	}
+
+	.len {
+		width: 60%;
+	}
+
+	.inpt {
+		width: 50%;
+	}
+
+	.blue-table td {
+		border-color: cyan;
+	}
+
+	.blue-table {
+		border-color: cyan;
+	}
+
+	.myForm {
+		background-color: white
+	}
+</style>
+<div class="myForm">
+	<div class="row">
+		<div class="col-6">
+			<a href="#" class="text-secondary" style="font-size: 20px;">DashBoard/<span style="opacity: 0.5;"> Ecocash Payment</span></a>
+		</div>
+		<div class="col-6 text-right">
+
+		</div>
+	</div>
+	<br />
+	<hr />
+	<form asp-action="AddEcocashPayment" method="post" class="myForm">
+
+		<table class="table table-bordered blue-table" style="width: 100%;">
+			<tr>
+				<td colspan="2">
+					<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<label>Account Number </label>
+				</td>
+				<td colspan="2" style="width: 50%;">
+					<input asp-for="EcocashNumber" class="form-control" />
+				</td>
+				<td colspan="2" style="width: 25%;">
+					<span asp-validation-for="EcocashNumber" class="text-danger"></span>
+				</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>
+					<label>Amount </label>
+				</td>
+				<td colspan="2" style="width: 50%;">
+					<input asp-for="Amount" class="form-control" />
+				</td>
+				<td colspan="2" style="width: 25%;">
+					<span asp-validation-for="Amount" class="text-danger"></span>
+				</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td></td>
+				<td>
+					<div class="form-group row">
+						<div class="col-5">
+							<input type="submit" class="btn btn-info" value="Save" />
+							<a asp-action="Index" class="btn btn-success">Back to List</a>
+						</div>
+					</div>
+				</td>
+			</tr>
+		</table>
+	</form>
+</div>
+
+
+@section Scripts{
+	@{ await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

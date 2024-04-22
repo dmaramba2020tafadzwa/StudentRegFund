@@ -461,6 +461,9 @@ namespace StudentRegFund.Migrations
                     b.Property<DateTime>("DateUpdated")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("Image")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
@@ -515,6 +518,12 @@ namespace StudentRegFund.Migrations
                         .HasColumnType("int")
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("BankAccount")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime>("DateCreated")
                         .HasColumnType("datetime2");
 
@@ -522,6 +531,15 @@ namespace StudentRegFund.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<bool>("Deleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("EcocashNumber")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsEquivalentToReAmount")
                         .HasColumnType("bit");
 
                     b.Property<int>("StudentId")
@@ -534,10 +552,6 @@ namespace StudentRegFund.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("StudentId");
-
-                    b.HasIndex("TransactionId");
 
                     b.ToTable("PaymentRecords");
                 });
@@ -811,21 +825,6 @@ namespace StudentRegFund.Migrations
                     b.HasOne("StudentRegFund.Models.FinancialInstitution", "FinancialInstitutions")
                         .WithMany()
                         .HasForeignKey("FinancialInstitutionId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("StudentRegFund.Models.PaymentRecord", b =>
-                {
-                    b.HasOne("StudentRegFund.Models.Student", "Student")
-                        .WithMany()
-                        .HasForeignKey("StudentId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("StudentRegFund.Models.Transaction", "Transaction")
-                        .WithMany()
-                        .HasForeignKey("TransactionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

@@ -9,6 +9,8 @@
     <Compile Remove="Migrations\20240208164944_addLoanTable.Designer.cs" />
     <Compile Remove="Migrations\20240408103708_categoryIterm.cs" />
     <Compile Remove="Migrations\20240408103708_categoryIterm.Designer.cs" />
+    <Compile Remove="Migrations\20240421103233_updateTablePaymentRecords.cs" />
+    <Compile Remove="Migrations\20240421103233_updateTablePaymentRecords.Designer.cs" />
   </ItemGroup>
 
   <ItemGroup>

@@ -8,7 +8,7 @@ namespace StudentRegFund.Models
 {
     public class FinancialInstitution : BaseEntity
     {
-        [Required]
+       // [Required]
         public string Name { get; set; }
         public bool Deleted { get; set; }
         public bool  FinancialAidCapability { get; set; }

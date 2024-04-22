@@ -344,7 +344,7 @@ namespace StudentRegFund.Controllers
             }
             else
             {
-                return RedirectToAction("Login", "Student");
+                return RedirectToAction("Login", "Account");
             }
         }
         [HttpDelete]

@@ -46,14 +46,9 @@ namespace StudentRegFund.Controllers
 			return View();
 		}
 		[HttpPost]
-		public async Task<IActionResult> Create(AddCategoryViewmodel model, IFormFile image)
+		public async Task<IActionResult> Create(AddCategoryViewmodel model)
 		{
-			if (image != null)
-			{
-				var name = Path.Combine(_hostEnvironment.WebRootPath + "/Images", Path.GetFileName(image.FileName));
-				await image.CopyToAsync(new FileStream(name, FileMode.Create));
-				model. Image= "Images/" + image.FileName;
-			}
+			
 			return View();
 		}
 		#region Api calls

@@ -10,8 +10,12 @@ namespace StudentRegFund.Models
     {
         public int StudentId { get; set; }
         public int TransactionId { get; set; }
-        public bool Deleted { get; set; }      
-        public virtual Student Student { get; set; }  
-        public virtual Transaction Transaction { get; set; }
+        public decimal Amount { get; set; }
+        public bool IsEquivalentToReAmount  { get; set; }
+        public string BankAccount { get; set; }
+        public int EcocashNumber { get; set; }
+        public bool IsActive { get; set; }
+        public bool Deleted { get; set; }     
+      
     }
 }
