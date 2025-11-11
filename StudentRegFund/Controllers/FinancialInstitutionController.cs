@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using StudentRegFund.Data;
+using StudentRegFund.Helper;
 using StudentRegFund.Models;
 using System;
 using System.Collections.Generic;
@@ -30,6 +31,14 @@ namespace StudentRegFund.Controllers
             ViewBag.activeFinancialCapabilities = _context.FinancialInstitutions.Where(s => s.Deleted == false && s.FinancialAidCapability == true).Count();
             ViewBag.nonActiveFinancialCapabilities = _context.FinancialInstitutions.Where(s => s.Deleted == false && s.FinancialAidCapability == false).Count();
             ViewBag.totalFinancialCapabilities = _context.FinancialInstitutions.Where(s => s.Deleted == false).Count();
+            var numberOfDaysLeft = DueDateHelper.GetNumberOfDaysLeft(_context);
+            ViewBag.NumberOfDaysLeft = numberOfDaysLeft;
+            var registered = _context.Students.Where(x => x.Deleted == false && x.Active == true && x.Email != "admin@gmail.com" && x.StudentStatus == true).Count();
+            var Unregistered = _context.Students.Where(x => x.Deleted == false && x.Active == true && x.Email != "admin@gmail.com" && x.StudentStatus == false).Count();
+            var TotalStudent = _context.Students.Where(x => x.Deleted == false && x.Active == true && x.Email != "admin@gmail.com").Count();
+            ViewBag.RegisteredCount = registered;
+            ViewBag.NotRegisteredCount = Unregistered;
+            ViewBag.Allstudents = TotalStudent;
 
             return View(model);
         }

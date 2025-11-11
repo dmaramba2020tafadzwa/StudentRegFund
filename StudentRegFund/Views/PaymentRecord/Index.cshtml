@@ -1,5 +1,82 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
+﻿@using StudentRegFund.ViewModel
+@model IEnumerable<PaymentRecordViewModel>
+@{ ViewData["Title"] = "Index"; }
+<style>
+	.contribution {
+		background-color: white;
+	}
+
+	.table-bordered thead > tr > th {
+		border-top: 1px solid #dee2e6;
+	}
+
+	table.table-bordered.dataTable tbody th,
+	table.table-bordered.dataTable tbody td {
+		border-bottom: 1px solid cyan;
+	}
+</style>
+<hr />
+<div class="contribution">
+	<div class="row">
+		<div class="col-7">
+			<a href="#" class="text-secondary" style="font-size: 20px;">DashBoard/<span style="opacity: 0.5;">Payment Record</span></a>
+		</div>
+		<div class="col-5 d-flex justify-content-end">
+			<div class="form-group">
+				@*<a asp-action="Create" class="btn btn-info"><i class="fas fa-plus"></i>&nbsp; Add New Savings</a>
+					<a asp-action="ViewSavings" class="btn btn-success"><i class="fas fa-list-ul"></i>&nbsp; View Total Savings</a>*@
+			</div>
+		</div>
+	</div>
+	<hr />
+	<br />
+	<div>
+		@if (Model != null && Model.Any())
+		{
+			<table class="table table-striped border" id="tblData">
+				<thead>
+					<tr>
+						<th>
+							Full Name
+						</th>
+						<th>
+							Reg#
+						</th>
+						<th>
+							Amount
+						</th>
+						<th>
+							Ecocash
+						</th>
+						<th>
+							Bank Account
+							
+						</th>
+						<th>
+
+						</th>
+					</tr>
+				</thead>
+
+			</table> }
+		else
+		{
+			<div class="card bg-warning">
+				<div class="card-body">
+					<h5 class="card-title">There were no records found matching your search conditions</h5>
+				</div>
+			</div>}
+
+	</div>
+</div>
+@section Scripts{
+	@{
+		<partial name="_ValidationScriptsPartial" />
+
+	}
+
 }
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="~/lib/jquery/dist/jquery.js"></script>
+<script src="https://cdn.datatables.net/2.0.2/js/dataTables.min.js"></script>
+<script src="~/js/paymentRecord.js"></script>
