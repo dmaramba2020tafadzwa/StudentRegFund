@@ -361,3 +361,8 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+/StudentRegFund.sln
+/StudentRegFund.sln
+# Configuration files (containing sensitive connection strings)
+appsettings.json
+appsettings.Development.json
